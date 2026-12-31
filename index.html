@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="پاکساز هوشمند متن؛ ابزار سبک، رایگان و آفلاین برای پاکسازی و یکدست‌سازی متن فارسی و انگلیسی بدون ارسال داده به سرور">
+  <meta name="theme-color" content="#0B57D0" id="themeColorMeta">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="پاکساز متن">
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="پاکساز هوشمند متن">
+  <meta property="og:description" content="ابزار رایگان و آفلاین پاکسازی، یکدست‌سازی و اصلاح متن فارسی و انگلیسی با طراحی Google Material Design 3">
+  <meta property="og:image" content="https://brouzb.github.io/smart-text-cleaner/icons/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="پاکساز هوشمند متن">
+  <meta name="twitter:description" content="ابزار رایگان و آفلاین پاکسازی و یکدست‌سازی متن فارسی و انگلیسی">
+  <meta name="twitter:image" content="https://brouzb.github.io/smart-text-cleaner/icons/og-card.png">
+
+  <title>پاکساز هوشمند متن</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Google Material Design 3 Tonal Tokens */
+    :root {
+      --md-surface: #F8FAFD;
+      --md-surface-container-lowest: #FFFFFF;
+      --md-surface-container-low: #F0F4F9;
+      --md-surface-container: #E9EEF6;
+      --md-surface-container-high: #DDE3EA;
+
+      --md-primary: #0B57D0;
+      --md-on-primary: #FFFFFF;
+      --md-primary-container: #D3E3FD;
+      --md-on-primary-container: #041E49;
+
+      --md-secondary-container: #C2E7FF;
+      --md-on-secondary-container: #001D35;
+
+      --md-on-surface: #1F1F1F;
+      --md-on-surface-variant: #444746;
+      --md-outline: #747775;
+      --md-outline-variant: #DFE3E7;
+
+      --md-error: #B3261E;
+      --md-error-container: #F9DEDC;
+      --md-on-error-container: #410E0B;
+
+      --md-success: #146C2E;
+      --md-success-container: #C4EED0;
+      --md-on-success-container: #072711;
+
+      --md-inverse-surface: #303030;
+      --md-inverse-on-surface: #F2F2F2;
+      --md-inverse-primary: #A8C7FA;
+
+      --md-state-hover: rgba(11, 87, 208, 0.08);
+      --md-state-active: rgba(11, 87, 208, 0.14);
+      --md-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+      --md-elevation-2: 0 3px 10px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+
+      --font-sans: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --md-surface: #131314;
+      --md-surface-container-lowest: #1B1C1D;
+      --md-surface-container-low: #1E1F20;
+      --md-surface-container: #282A2C;
+      --md-surface-container-high: #333537;
+
+      --md-primary: #A8C7FA;
+      --md-on-primary: #062E6F;
+      --md-primary-container: #0842A0;
+      --md-on-primary-container: #D3E3FD;
+
+      --md-secondary-container: #004A77;
+      --md-on-secondary-container: #C2E7FF;
+
+      --md-on-surface: #E3E3E3;
+      --md-on-surface-variant: #C4C7C5;
+      --md-outline: #8E918F;
+      --md-outline-variant: #383A3D;
+
+      --md-error: #F2B8B5;
+      --md-error-container: #8C1D18;
+      --md-on-error-container: #F9DEDC;
+
+      --md-success: #6DD58C;
+      --md-success-container: #0F5223;
+      --md-on-success-container: #C4EED0;
+
+      --md-inverse-surface: #E3E3E3;
+      --md-inverse-on-surface: #1F1F1F;
+      --md-inverse-primary: #0B57D0;
+
+      --md-state-hover: rgba(168, 199, 250, 0.10);
+      --md-state-active: rgba(168, 199, 250, 0.18);
+      --md-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --md-elevation-2: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      background-color: var(--md-surface);
+      color: var(--md-on-surface);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--md-surface);
+      color: var(--md-on-surface);
+      font-family: var(--font-sans);
+      letter-spacing: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top App Bar (Material 3) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--md-surface);
+      border-bottom: 1px solid var(--md-outline-variant);
+      padding: 10px 16px;
+    }
+
+    .top-bar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--md-on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-install {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 14px;
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-pill);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-install.visible {
+      display: inline-flex;
+    }
+
+    .btn-install:hover {
+      filter: brightness(0.96);
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      padding: 0;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background-color: var(--md-state-hover);
+      color: var(--md-on-surface);
+    }
+
+    .icon-btn:active:not(:disabled) {
+      background-color: var(--md-state-active);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.36;
+      cursor: not-allowed;
+    }
+
+    .icon-btn.danger:hover:not(:disabled) {
+      background-color: var(--md-error-container);
+      color: var(--md-on-error-container);
+    }
+
+    button:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--md-primary);
+      outline-offset: 2px;
+    }
+
+    /* Workspace Layout */
+    .workspace {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 14px calc(92px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Editor Card */
+    .editor-card {
+      background: var(--md-surface-container-lowest);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--md-elevation-1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .editor-card:focus-within {
+      border-color: var(--md-primary);
+      box-shadow: 0 0 0 1px var(--md-primary);
+    }
+
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-container-low);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .dir-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-container-lowest);
+      color: var(--md-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease;
+      margin-inline-end: 4px;
+    }
+
+    .dir-pill:hover {
+      background: var(--md-surface-container);
+    }
+
+    textarea#mainInput {
+      width: 100%;
+      min-height: 230px;
+      flex: 1;
+      border: none;
+      outline: none;
+      resize: none;
+      background: transparent;
+      color: var(--md-on-surface);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.85;
+      padding: 16px 18px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    textarea#mainInput::placeholder {
+      color: var(--md-outline);
+    }
+
+    .editor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 16px;
+      border-top: 1px solid var(--md-outline-variant);
+      background: var(--md-surface-container-low);
+      font-size: 0.8rem;
+      color: var(--md-on-surface-variant);
+    }
+
+    .stats-list {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stat-item strong {
+      font-weight: 600;
+      color: var(--md-on-surface);
+    }
+
+    .autosave-note {
+      font-size: 0.76rem;
+      color: var(--md-on-surface-variant);
+      opacity: 0.85;
+    }
+
+    /* Tools Panel */
+    .tools-panel {
+      background: var(--md-surface-container-low);
+      border: 1px solid var(--md-outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-section-title {
+      margin: 0 0 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--md-on-surface-variant);
+    }
+
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .tonal-btn {
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: var(--md-surface-container-lowest);
+      color: var(--md-on-surface);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      text-align: right;
+      box-shadow: var(--md-elevation-1);
+      transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .tonal-btn svg {
+      flex-shrink: 0;
+      color: var(--md-primary);
+    }
+
+    .tonal-btn:hover {
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+    }
+
+    .tonal-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Material 3 Filter Chips */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-toggle {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--md-outline);
+      background: transparent;
+      color: var(--md-on-surface-variant);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chip-toggle .chip-check {
+      display: none;
+    }
+
+    .chip-toggle[aria-pressed="true"] {
+      background: var(--md-secondary-container);
+      border-color: transparent;
+      color: var(--md-on-secondary-container);
+    }
+
+    .chip-toggle[aria-pressed="true"] .chip-check {
+      display: inline-flex;
+    }
+
+    /* Primary Copy Button */
+    .btn-primary-filled {
+      height: 48px;
+      padding: 0 22px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--md-primary);
+      color: var(--md-on-primary);
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: filter 0.15s ease, transform 0.1s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary-filled:hover {
+      filter: brightness(1.06);
+      box-shadow: var(--md-elevation-1);
+    }
+
+    .btn-primary-filled:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary-filled.copied {
+      background: var(--md-success);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary-tonal {
+      height: 48px;
+      padding: 0 18px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-secondary-tonal:active {
+      transform: scale(0.98);
+    }
+
+    .desktop-primary-cta {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--md-outline-variant);
+    }
+
+    .shortcuts-hint {
+      font-size: 0.75rem;
+      color: var(--md-on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shortcuts-hint code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.73rem;
+      background: var(--md-surface-container);
+      padding: 2px 6px;
+      border-radius: 6px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Mobile Sticky Bottom Action Bar */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
+      z-index: 25;
+      background: var(--md-surface-container-lowest);
+      border-top: 1px solid var(--md-outline-variant);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .mobile-bottom-bar .btn-primary-filled {
+      flex: 1;
+    }
+
+    /* Material 3 Snackbar */
+    .snackbar {
+      position: fixed;
+      bottom: calc(80px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 40;
+      min-width: 260px;
+      max-width: calc(100vw - 28px);
+      background: var(--md-inverse-surface);
+      color: var(--md-inverse-on-surface);
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      box-shadow: var(--md-elevation-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .snackbar.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .snackbar-action {
+      border: none;
+      background: transparent;
+      color: var(--md-inverse-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .snackbar-action:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Desktop / Laptop Layout (Google Workspace 2-column) */
+    @media (min-width: 920px) {
+      .top-bar {
+        padding: 12px 24px;
+      }
+
+      .workspace {
+        grid-template-columns: minmax(0, 1fr) 372px;
+        align-items: stretch;
+        gap: 20px;
+        padding: 22px 24px;
+      }
+
+      textarea#mainInput {
+        min-height: 520px;
+        font-size: 1.03rem;
+        padding: 20px 24px;
+      }
+
+      .mobile-bottom-bar {
+        display: none;
+      }
+
+      .desktop-primary-cta {
+        display: flex;
+      }
+
+      .snackbar {
+        bottom: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16"/>
+            <path d="M8 12h12"/>
+            <path d="M12 17h8"/>
+            <path d="M5.5 14.5 6.5 17 9 18 6.5 19 5.5 21.5 4.5 19 2 18 4.5 17Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">پاکساز هوشمند متن</h1>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn-install" id="installBtn" aria-label="نصب برنامه روی دستگاه">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M5 21h14"/>
+          </svg>
+          <span>نصب برنامه</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" title="تغییر تم روشن و تاریک" aria-label="تغییر تم روشن و تاریک">
+          <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Editor Pane -->
+    <section class="editor-card" aria-label="کادر ویرایش متن">
+      <div class="editor-toolbar">
+        <div class="toolbar-group">
+          <button type="button" class="icon-btn" id="undoBtn" title="بازگردانی (Ctrl+Z)" aria-label="بازگردانی" disabled>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 14 4 9l5-5"/>
+              <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="redoBtn" title="انجام مجدد (Ctrl+Y)" aria-label="انجام مجدد" disabled>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m15 14 5-5-5-5"/>
+              <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="pasteBtnTop" title="چسباندن از کلیپ‌بورد" aria-label="چسباندن از کلیپ‌بورد">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="2" width="8" height="4" rx="1"/>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="downloadBtn" title="دانلود متن به صورت فایل متنی" aria-label="دانلود فایل متنی">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <button type="button" class="dir-pill" id="dirToggleBtn" title="تغییر جهت متن">
+            <span id="dirLabel">جهت: خودکار</span>
+          </button>
+          <button type="button" class="icon-btn danger" id="clearBtn" title="پاک کردن کل متن" aria-label="پاک کردن کل متن">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18"/>
+              <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <textarea
+        id="mainInput"
+        placeholder="متن خود را اینجا بنویسید یا بچسبانید..."
+        spellcheck="false"
+        aria-label="متن ورودی"
+      ></textarea>
+
+      <div class="editor-footer">
+        <div class="stats-list" aria-live="polite">
+          <span class="stat-item">کاراکتر: <strong id="charCount">۰</strong></span>
+          <span class="stat-item">کلمه: <strong id="wordCount">۰</strong></span>
+          <span class="stat-item">خط: <strong id="lineCount">۰</strong></span>
+        </div>
+        <span class="autosave-note" id="autosaveStatus">ذخیره خودکار فعال است</span>
+      </div>
+    </section>
+
+    <!-- Tools Sidebar -->
+    <aside class="tools-panel" aria-label="ابزارهای پاکسازی">
+      <div>
+        <h2 class="panel-section-title">حذف و پاکسازی</h2>
+        <div class="actions-grid">
+          <button type="button" class="tonal-btn" data-action="nums">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="9" x2="20" y2="9"/>
+              <line x1="4" y1="15" x2="20" y2="15"/>
+              <line x1="10" y1="3" x2="8" y2="21"/>
+              <line x1="16" y1="3" x2="14" y2="21"/>
+            </svg>
+            <span>حذف اعداد</span>
+          </button>
+
+          <button type="button" class="tonal-btn" data-action="fa">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 8 6 6"/>
+              <path d="m4 14 6-6 2-3"/>
+              <path d="M2 5h12"/>
+              <path d="M7 2h1"/>
+              <path d="m22 22-5-10-5 10"/>
+              <path d="M14 18h6"/>
+            </svg>
+            <span>حذف فارسی</span>
+          </button>
+
+          <button type="button" class="tonal-btn" data-action="en">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 7 4 4 20 4 20 7"/>
+              <line x1="9" y1="20" x2="15" y2="20"/>
+              <line x1="12" y1="4" x2="12" y2="20"/>
+            </svg>
+            <span>حذف انگلیسی</span>
+          </button>
+
+          <button type="button" class="tonal-btn" data-action="sym">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="m15 9-6 6"/>
+              <path d="m9 9 6 6"/>
+            </svg>
+            <span>حذف علائم</span>
+          </button>
+
+          <button type="button" class="tonal-btn" data-action="emojis">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+              <line x1="9" y1="9" x2="9.01" y2="9"/>
+              <line x1="15" y1="9" x2="15.01" y2="9"/>
+            </svg>
+            <span>حذف ایموجی</span>
+          </button>
+
+          <button type="button" class="tonal-btn" data-action="links">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              <line x1="2" y1="2" x2="22" y2="22"/>
+            </svg>
+            <span>حذف لینک و منشن</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="panel-section-title">یکدست‌سازی و ساختار</h2>
+        <div class="actions-grid">
+          <button type="button" class="tonal-btn" data-action="normalizeFa">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9"/>
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span>اصلاح حروف فارسی</span>
+          </button>
+
+          <button type="button" class="tonal-btn" data-action="spaces">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="21" y1="6" x2="3" y2="6"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+              <line x1="21" y1="18" x2="7" y2="18"/>
+            </svg>
+            <span>حذف فاصله اضافه</span>
+          </button>
+
+          <button type="button" class="tonal-btn" data-action="digitsToFa">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 16V4m0 0L3 8m4-4 4 4"/>
+              <path d="M17 8v12m0 0 4-4m-4 4-4-4"/>
+            </svg>
+            <span>اعداد به فارسی</span>
+          </button>
+
+          <button type="button" class="tonal-btn" data-action="digitsToEn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 8v12m0 0-4-4m4 4 4-4"/>
+              <path d="M17 16V4m0 0 4 4m-4-4-4 4"/>
+            </svg>
+            <span>اعداد به انگلیسی</span>
+          </button>
+
+          <button type="button" class="tonal-btn" data-action="dedupeLines">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 18H4"/>
+              <path d="M20 12H4"/>
+              <path d="M20 6H4"/>
+            </svg>
+            <span>حذف خط تکراری</span>
+          </button>
+
+          <button type="button" class="tonal-btn" data-action="diacritics">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 17h14"/>
+              <path d="M7 12c2-3 8-3 10 0"/>
+              <circle cx="12" cy="6" r="1.5"/>
+            </svg>
+            <span>حذف اعراب</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="panel-section-title">تنظیمات هوشمند</h2>
+        <div class="chips-wrap">
+          <button type="button" class="chip-toggle" id="optKeepLines" aria-pressed="true">
+            <span class="chip-check" aria-hidden="true">✓</span>
+            <span>حفظ خط‌بندی</span>
+          </button>
+
+          <button type="button" class="chip-toggle" id="optKeepZwnj" aria-pressed="true">
+            <span class="chip-check" aria-hidden="true">✓</span>
+            <span>حفظ نیم‌فاصله</span>
+          </button>
+
+          <button type="button" class="chip-toggle" id="optEnAttached" aria-pressed="true">
+            <span class="chip-check" aria-hidden="true">✓</span>
+            <span>علائم چسبیده به انگلیسی</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="desktop-primary-cta">
+        <button type="button" class="btn-primary-filled" id="copyBtnDesktop">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span>کپی نتیجه نهایی</span>
+        </button>
+
+        <div class="shortcuts-hint">
+          <span>کپی سریع: <code>Ctrl+Shift+C</code></span>
+          <span>بازگردانی: <code>Ctrl+Z</code></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Sticky Mobile Bottom Action Bar -->
+  <div class="mobile-bottom-bar">
+    <button type="button" class="btn-secondary-tonal" id="pasteBtnMobile">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="2" width="8" height="4" rx="1"/>
+        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+      </svg>
+      <span>چسباندن</span>
+    </button>
+
+    <button type="button" class="btn-primary-filled" id="copyBtnMobile">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2"/>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+      </svg>
+      <span>کپی نتیجه نهایی</span>
+    </button>
+  </div>
+
+  <!-- Material 3 Snackbar -->
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+    <span id="snackbarText"></span>
+    <button type="button" class="snackbar-action" id="snackbarUndo" hidden>بازگردانی</button>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_DRAFT = 'stc_draft_v21';
+      const STORAGE_THEME = 'stc_theme_v21';
+      const STORAGE_OPTS  = 'stc_opts_v21';
+      const MAX_HISTORY   = 50;
+
+      const editor         = document.getElementById('mainInput');
+      const charCountEl    = document.getElementById('charCount');
+      const wordCountEl    = document.getElementById('wordCount');
+      const lineCountEl    = document.getElementById('lineCount');
+      const autosaveEl     = document.getElementById('autosaveStatus');
+      const undoBtn        = document.getElementById('undoBtn');
+      const redoBtn        = document.getElementById('redoBtn');
+      const clearBtn       = document.getElementById('clearBtn');
+      const downloadBtn    = document.getElementById('downloadBtn');
+      const pasteBtnTop    = document.getElementById('pasteBtnTop');
+      const pasteBtnMobile = document.getElementById('pasteBtnMobile');
+      const copyBtnDesktop = document.getElementById('copyBtnDesktop');
+      const copyBtnMobile  = document.getElementById('copyBtnMobile');
+      const dirToggleBtn   = document.getElementById('dirToggleBtn');
+      const dirLabel       = document.getElementById('dirLabel');
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon      = document.getElementById('themeIcon');
+      const themeColorMeta = document.getElementById('themeColorMeta');
+      const installBtn     = document.getElementById('installBtn');
+      const snackbar       = document.getElementById('snackbar');
+      const snackbarText   = document.getElementById('snackbarText');
+      const snackbarUndo   = document.getElementById('snackbarUndo');
+
+      const optKeepLines  = document.getElementById('optKeepLines');
+      const optKeepZwnj   = document.getElementById('optKeepZwnj');
+      const optEnAttached = document.getElementById('optEnAttached');
+
+      const state = {
+        history: [''],
+        index: 0,
+        dirMode: 'auto',
+        options: {
+          keepLines: true,
+          keepZwnj: true,
+          enAttached: true
+        }
+      };
+
+      let debounceTimer = null;
+      let snackbarTimer = null;
+      let deferredPrompt = null;
+
+      function toFaDigits(num) {
+        return String(num).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+      }
+
+      /* ---------- Theme Management ---------- */
+      function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        themeColorMeta.setAttribute('content', isDark ? '#131314' : '#0B57D0');
+        themeIcon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>';
+      }
+
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem(STORAGE_THEME); } catch (_) {}
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme');
+        const next = current === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem(STORAGE_THEME, next); } catch (_) {}
+        applyTheme(next);
+      });
+
+      /* ---------- Options Persistence ---------- */
+      function loadOptions() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_OPTS) || 'null');
+          if (saved && typeof saved === 'object') {
+            state.options = { ...state.options, ...saved };
+          }
+        } catch (_) {}
+        optKeepLines.setAttribute('aria-pressed', String(state.options.keepLines));
+        optKeepZwnj.setAttribute('aria-pressed', String(state.options.keepZwnj));
+        optEnAttached.setAttribute('aria-pressed', String(state.options.enAttached));
+      }
+
+      function bindOptionChip(el, key) {
+        el.addEventListener('click', () => {
+          state.options[key] = !state.options[key];
+          el.setAttribute('aria-pressed', String(state.options[key]));
+          try {
+            localStorage.setItem(STORAGE_OPTS, JSON.stringify(state.options));
+          } catch (_) {}
+        });
+      }
+
+      bindOptionChip(optKeepLines, 'keepLines');
+      bindOptionChip(optKeepZwnj, 'keepZwnj');
+      bindOptionChip(optEnAttached, 'enAttached');
+
+      /* ---------- History (Undo / Redo) ---------- */
+      function pushHistory(value) {
+        if (value === state.history[state.index]) return;
+        state.history = state.history.slice(0, state.index + 1);
+        state.history.push(value);
+        if (state.history.length > MAX_HISTORY) {
+          state.history.shift();
+        }
+        state.index = state.history.length - 1;
+        updateHistoryButtons();
+      }
+
+      function updateHistoryButtons() {
+        undoBtn.disabled = state.index <= 0 && editor.value === state.history[state.index];
+        redoBtn.disabled = state.index >= state.history.length - 1;
+      }
+
+      function undo() {
+        clearTimeout(debounceTimer);
+        if (editor.value !== state.history[state.index]) {
+          pushHistory(editor.value);
+        }
+        if (state.index <= 0) return;
+        state.index -= 1;
+        editor.value = state.history[state.index];
+        syncUI(false);
+        showSnackbar('تغییر قبلی بازگردانده شد', false);
+      }
+
+      function redo() {
+        clearTimeout(debounceTimer);
+        if (state.index >= state.history.length - 1) return;
+        state.index += 1;
+        editor.value = state.history[state.index];
+        syncUI(false);
+      }
+
+      undoBtn.addEventListener('click', undo);
+      redoBtn.addEventListener('click', redo);
+
+      /* ---------- Stats, Direction & Autosave ---------- */
+      function updateStats() {
+        const val = editor.value;
+        const chars = val.length;
+        const trimmed = val.trim();
+        const words = trimmed ? trimmed.split(/\s+/).length : 0;
+        const lines = val ? val.split(/\r?\n/).length : 0;
+
+        charCountEl.textContent = toFaDigits(chars);
+        wordCountEl.textContent = toFaDigits(words);
+        lineCountEl.textContent = toFaDigits(lines);
+      }
+
+      function applyDirection() {
+        if (state.dirMode === 'rtl') {
+          editor.style.direction = 'rtl';
+          editor.style.textAlign = 'right';
+          dirLabel.textContent = 'جهت: راست‌به‌چپ';
+          return;
+        }
+        if (state.dirMode === 'ltr') {
+          editor.style.direction = 'ltr';
+          editor.style.textAlign = 'left';
+          dirLabel.textContent = 'جهت: چپ‌به‌راست';
+          return;
+        }
+
+        dirLabel.textContent = 'جهت: خودکار';
+        const val = editor.value.trim();
+        if (!val) {
+          editor.style.direction = 'rtl';
+          editor.style.textAlign = 'right';
+          return;
+        }
+        const firstStrong = val.match(/[A-Za-z\u0600-\u06FF]/);
+        const isRtl = !firstStrong || /[\u0600-\u06FF]/.test(firstStrong[0]);
+        editor.style.direction = isRtl ? 'rtl' : 'ltr';
+        editor.style.textAlign = isRtl ? 'right' : 'left';
+      }
+
+      dirToggleBtn.addEventListener('click', () => {
+        const order = ['auto', 'rtl', 'ltr'];
+        state.dirMode = order[(order.indexOf(state.dirMode) + 1) % order.length];
+        applyDirection();
+      });
+
+      function saveDraft() {
+        try {
+          if (editor.value) {
+            localStorage.setItem(STORAGE_DRAFT, editor.value);
+            autosaveEl.textContent = 'پیش‌نویس ذخیره شد';
+          } else {
+            localStorage.removeItem(STORAGE_DRAFT);
+            autosaveEl.textContent = 'ذخیره خودکار فعال است';
+          }
+        } catch (_) {}
+      }
+
+      function syncUI(saveToHist = false) {
+        updateStats();
+        applyDirection();
+        saveDraft();
+        if (saveToHist) pushHistory(editor.value);
+        updateHistoryButtons();
+      }
+
+      editor.addEventListener('input', () => {
+        updateStats();
+        applyDirection();
+        saveDraft();
+        updateHistoryButtons();
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          pushHistory(editor.value);
+        }, 400);
+      });
+
+      /* ---------- Snackbar ---------- */
+      function showSnackbar(message, allowUndo = false) {
+        snackbarText.textContent = message;
+        snackbarUndo.hidden = !allowUndo;
+        snackbar.classList.add('show');
+        clearTimeout(snackbarTimer);
+        snackbarTimer = setTimeout(() => {
+          snackbar.classList.remove('show');
+        }, allowUndo ? 4000 : 2400);
+      }
+
+      snackbarUndo.addEventListener('click', () => {
+        snackbar.classList.remove('show');
+        undo();
+      });
+
+      /* ---------- Text Cleaning Engine ---------- */
+      function cleanSpacing(text, keepLines, dropEmptyLines = false) {
+        const normalized = text.replace(/\r\n?/g, '\n');
+        if (!keepLines) {
+          return normalized.replace(/\s+/g, ' ').trim();
+        }
+        let lines = normalized
+          .split('\n')
+          .map((line) => line.replace(/[ \t\u00A0]+/g, ' ').trim());
+
+        if (dropEmptyLines) {
+          lines = lines.filter((line) => line.length > 0);
+        } else {
+          lines = lines.join('\n').replace(/\n{3,}/g, '\n\n').split('\n');
+        }
+        return lines.join('\n').trim();
+      }
+
+      function removeEnglishSmart(text, removeAttached) {
+        if (!removeAttached) {
+          return text.replace(/[A-Za-z]+/g, ' ');
+        }
+        let out = text
+          .replace(/https?:\/\/\S+|www\.\S+/gi, ' ')
+          .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, ' ');
+
+        out = out.replace(/[\(\[\{'"`#@$%&*+=<>~^|\\\/._:-]*[A-Za-z][A-Za-z0-9._:/\\\-+'"`@#$%&*!?=<>~^|()\[\]{}]*/g, ' ');
+        return out;
+      }
+
+      function removeEmojis(text) {
+        // Strips pictographic emojis, flags, keycaps, skin-tone modifiers, and variation selectors
+        return text
+          .replace(/(?:[#*0-9]\uFE0F?\u20E3)/g, '')
+          .replace(/[\u{1F1E6}-\u{1F1FF}]{2}/gu, '')
+          .replace(/\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier}|\u200D\p{Extended_Pictographic})*/gu, '')
+          .replace(/[\uFE0F\u20E3]/g, '');
+      }
+
+      function removeLinksAndMentions(text) {
+        return text
+          .replace(/https?:\/\/\S+/gi, ' ')
+          .replace(/\bwww\.\S+/gi, ' ')
+          .replace(/\b(?:t\.me|telegram\.me|instagram\.com|x\.com|twitter\.com)\/\S+/gi, ' ')
+          .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, ' ')
+          .replace(/(^|\s)[@#][\p{L}\p{N}_]+/gu, '$1');
+      }
+
+      function cleanText(action) {
+        const before = editor.value;
+        if (!before.trim()) {
+          showSnackbar('متنی برای پاکسازی وجود ندارد', false);
+          return;
+        }
+
+        clearTimeout(debounceTimer);
+        pushHistory(before);
+
+        let result = before;
+        let label = 'تغییرات اعمال شد';
+
+        switch (action) {
+          case 'nums':
+            result = result.replace(/[0-9\u06F0-\u06F9\u0660-\u0669]/g, '');
+            result = cleanSpacing(result, state.options.keepLines);
+            label = 'اعداد حذف شدند';
+            break;
+
+          case 'fa':
+            result = result.replace(/[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF\u200C]/g, '');
+            result = cleanSpacing(result, state.options.keepLines);
+            label = 'حروف فارسی حذف شدند';
+            break;
+
+          case 'en':
+            result = removeEnglishSmart(result, state.options.enAttached);
+            result = cleanSpacing(result, state.options.keepLines);
+            label = 'متن انگلیسی حذف شد';
+            break;
+
+          case 'sym': {
+            const pattern = state.options.keepZwnj
+              ? /[^\p{L}\p{N}\s\u200C]/gu
+              : /[^\p{L}\p{N}\s]/gu;
+            result = result.replace(pattern, ' ');
+            result = cleanSpacing(result, state.options.keepLines);
+            label = 'علائم نگارشی و نمادها حذف شدند';
+            break;
+          }
+
+          case 'emojis':
+            result = removeEmojis(result);
+            result = cleanSpacing(result, state.options.keepLines);
+            label = 'ایموجی‌ها حذف شدند';
+            break;
+
+          case 'links':
+            result = removeLinksAndMentions(result);
+            result = cleanSpacing(result, state.options.keepLines);
+            label = 'لینک‌ها، منشن‌ها و هشتگ‌ها حذف شدند';
+            break;
+
+          case 'normalizeFa':
+            result = result
+              .replace(/[\u064A\u0649\u0626]/g, (ch) => (ch === '\u0626' ? '\u0626' : '\u06CC'))
+              .replace(/\u0643/g, '\u06A9')
+              .replace(/\u0629/g, '\u0647')
+              .replace(/[\u0623\u0625\u0671]/g, '\u0627')
+              .replace(/[\u0660-\u0669]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0x0660 + 0x06F0))
+              .replace(/\u200C{2,}/g, '\u200C')
+              .replace(/\u0640+/g, '')
+              .replace(/[\uFEFF\u200B\u200E\u200F]/g, '');
+            result = cleanSpacing(result, state.options.keepLines);
+            label = 'حروف و اعداد فارسی یکدست شدند';
+            break;
+
+          case 'spaces':
+            result = cleanSpacing(result, state.options.keepLines, true);
+            label = 'فاصله‌ها و خطوط خالی حذف شدند';
+            break;
+
+          case 'digitsToFa':
+            result = result
+              .replace(/[0-9]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)])
+              .replace(/[\u0660-\u0669]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0x0660 + 0x06F0));
+            label = 'اعداد به فارسی تبدیل شدند';
+            break;
+
+          case 'digitsToEn':
+            result = result
+              .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06F0))
+              .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660));
+            label = 'اعداد به انگلیسی تبدیل شدند';
+            break;
+
+          case 'dedupeLines': {
+            const seen = new Set();
+            const uniqueLines = result.replace(/\r\n?/g, '\n').split('\n').filter((line) => {
+              const key = line.trim();
+              if (!key) return true;
+              if (seen.has(key)) return false;
+              seen.add(key);
+              return true;
+            });
+            result = uniqueLines.join('\n').trim();
+            label = 'خط‌های تکراری حذف شدند';
+            break;
+          }
+
+          case 'diacritics':
+            result = result.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+            label = 'اعراب و حرکت‌گذاری حذف شدند';
+            break;
+        }
+
+        if (result === before) {
+          showSnackbar('تغییری در متن لازم نبود', false);
+          return;
+        }
+
+        const diff = Math.abs(before.length - result.length);
+        editor.value = result;
+        syncUI(true);
+
+        if (navigator.vibrate) navigator.vibrate(10);
+        const suffix = diff > 0 ? ` (${toFaDigits(diff)} کاراکتر)` : '';
+        showSnackbar(`${label}${suffix}`, true);
+      }
+
+      document.querySelectorAll('[data-action]').forEach((btn) => {
+        btn.addEventListener('click', () => cleanText(btn.dataset.action));
+      });
+
+      /* ---------- Clipboard, Download & Clear ---------- */
+      async function pasteFromClipboard() {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (!text) {
+            showSnackbar('کلیپ‌بورد خالی است', false);
+            return;
+          }
+          clearTimeout(debounceTimer);
+          pushHistory(editor.value);
+          editor.value = text;
+          syncUI(true);
+          editor.focus();
+          showSnackbar('متن از کلیپ‌بورد چسبانده شد', true);
+        } catch (_) {
+          showSnackbar('دسترسی مرورگر به کلیپ‌بورد مجاز نیست؛ متن را دستی بچسبانید', false);
+          editor.focus();
+        }
+      }
+
+      async function copyToClipboard() {
+        if (!editor.value.trim()) {
+          showSnackbar('متنی برای کپی وجود ندارد', false);
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(editor.value);
+        } catch (_) {
+          editor.select();
+          document.execCommand('copy');
+        }
+
+        const btns = [copyBtnDesktop, copyBtnMobile];
+        btns.forEach((btn) => {
+          btn.classList.add('copied');
+          btn.querySelector('span').textContent = 'کپی شد';
+        });
+        if (navigator.vibrate) navigator.vibrate(12);
+        showSnackbar('متن نهایی در کلیپ‌بورد کپی شد', false);
+
+        setTimeout(() => {
+          btns.forEach((btn) => {
+            btn.classList.remove('copied');
+            btn.querySelector('span').textContent = 'کپی نتیجه نهایی';
+          });
+        }, 1800);
+      }
+
+      function downloadAsTxt() {
+        if (!editor.value.trim()) {
+          showSnackbar('متنی برای دانلود وجود ندارد', false);
+          return;
+        }
+        const blob = new Blob([editor.value], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'cleaned-text.txt';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        showSnackbar('فایل متنی ذخیره شد', false);
+      }
+
+      pasteBtnTop.addEventListener('click', pasteFromClipboard);
+      pasteBtnMobile.addEventListener('click', pasteFromClipboard);
+      copyBtnDesktop.addEventListener('click', copyToClipboard);
+      copyBtnMobile.addEventListener('click', copyToClipboard);
+      downloadBtn.addEventListener('click', downloadAsTxt);
+
+      clearBtn.addEventListener('click', () => {
+        if (!editor.value) return;
+        clearTimeout(debounceTimer);
+        pushHistory(editor.value);
+        editor.value = '';
+        syncUI(true);
+        showSnackbar('متن پاک شد', true);
+      });
+
+      /* ---------- Keyboard Shortcuts ---------- */
+      document.addEventListener('keydown', (e) => {
+        const mod = e.ctrlKey || e.metaKey;
+        if (!mod) return;
+
+        const key = e.key.toLowerCase();
+        if (e.shiftKey && key === 'c') {
+          e.preventDefault();
+          copyToClipboard();
+          return;
+        }
+        if (key === 'z' && !e.shiftKey) {
+          e.preventDefault();
+          undo();
+          return;
+        }
+        if (key === 'y' || (key === 'z' && e.shiftKey)) {
+          e.preventDefault();
+          redo();
+        }
+      });
+
+      /* ---------- PWA Registration & Install Prompt ---------- */
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.classList.add('visible');
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        const choice = await deferredPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          installBtn.classList.remove('visible');
+          showSnackbar('برنامه روی دستگاه نصب شد', false);
+        }
+        deferredPrompt = null;
+      });
+
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      /* ---------- Init ---------- */
+      initTheme();
+      loadOptions();
+
+      try {
+        const draft = localStorage.getItem(STORAGE_DRAFT);
+        if (draft) {
+          editor.value = draft;
+          state.history = [draft];
+          state.index = 0;
+        }
+      } catch (_) {}
+
+      syncUI(false);
+    })();
+  </script>
+</body>
+</html>
