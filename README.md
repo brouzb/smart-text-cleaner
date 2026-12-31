@@ -6,7 +6,7 @@
 
 ابزار وب سبک، رایگان و بدون نیاز به سرور برای پاکسازی و یکدست‌سازی متن‌های فارسی و انگلیسی. کل پردازش داخل مرورگر انجام می‌شود، هیچ متنی به سرور فرستاده نمی‌شود و پس از اولین باز شدن، به‌صورت آفلاین نیز کار می‌کند.
 
-نسخه‌ی آنلاین: [پس از فعال‌سازی، لینک GitHub Pages خود را اینجا بگذارید](https://brouzb.github.io/smart-text-cleaner/)
+نسخه‌ی آنلاین: [اجرای آنلاین پاکساز هوشمند متن](https://brouzb.github.io/smart-text-cleaner/)
 
 ## امکانات کلیدی
 
@@ -40,7 +40,7 @@
 
 A lightweight, privacy-first, 100% client-side web utility for cleaning and normalizing Persian and English text. Built with Google Material Design 3 principles, the Vazirmatn typeface, responsive mobile/desktop layouts, and offline PWA support.
 
-Live Demo: [Add your GitHub Pages URL here](https://brouzb.github.io/smart-text-cleaner/)
+Live Demo: [https://brouzb.github.io/smart-text-cleaner/](https://brouzb.github.io/smart-text-cleaner/)
 
 ## Features
 
